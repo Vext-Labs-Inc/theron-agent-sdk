@@ -1,0 +1,158 @@
+{
+  "name": "@vextlabs/sdk",
+  "version": "0.5.0",
+  "description": "MIT-licensed TypeScript agent SDK with a Council of specialists, deterministic verifier kernels, and content-hashed action receipts. Works with any OpenAI-style endpoint you configure. From Vext Labs.",
+  "license": "MIT",
+  "homepage": "https://github.com/Vext-Labs-Inc/theron-agent-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vext-Labs-Inc/theron-agent-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/Vext-Labs-Inc/theron-agent-sdk/issues"
+  },
+  "keywords": [
+    "agent",
+    "agents",
+    "agent-sdk",
+    "ai-agents",
+    "council",
+    "deliberation",
+    "verifier-kernels",
+    "domain-specialists",
+    "vext",
+    "vext-labs",
+    "open-source",
+    "self-improving",
+    "closed-loop"
+  ],
+  "author": "Vext Labs, Inc.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./agent": {
+      "types": "./dist/agent/index.d.ts",
+      "import": "./dist/agent/index.js",
+      "require": "./dist/agent/index.cjs"
+    },
+    "./council": {
+      "types": "./dist/council/index.d.ts",
+      "import": "./dist/council/index.js",
+      "require": "./dist/council/index.cjs"
+    },
+    "./session": {
+      "types": "./dist/session/index.d.ts",
+      "import": "./dist/session/index.js",
+      "require": "./dist/session/index.cjs"
+    },
+    "./memory": {
+      "types": "./dist/memory/index.d.ts",
+      "import": "./dist/memory/index.js",
+      "require": "./dist/memory/index.cjs"
+    },
+    "./tools": {
+      "types": "./dist/tools/index.d.ts",
+      "import": "./dist/tools/index.js",
+      "require": "./dist/tools/index.cjs"
+    },
+    "./verifiers": {
+      "types": "./dist/verifiers/index.d.ts",
+      "import": "./dist/verifiers/index.js",
+      "require": "./dist/verifiers/index.cjs"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/index.d.ts",
+      "import": "./dist/runtime/index.js",
+      "require": "./dist/runtime/index.cjs"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "import": "./dist/mcp/index.js",
+      "require": "./dist/mcp/index.cjs"
+    },
+    "./receipts": {
+      "types": "./dist/receipts/index.d.ts",
+      "import": "./dist/receipts/index.js",
+      "require": "./dist/receipts/index.cjs"
+    },
+    "./adapters/vext": {
+      "types": "./dist/adapters/vext.d.ts",
+      "import": "./dist/adapters/vext.js",
+      "require": "./dist/adapters/vext.cjs"
+    },
+    "./adapters/theron": {
+      "types": "./dist/adapters/vext.d.ts",
+      "import": "./dist/adapters/vext.js",
+      "require": "./dist/adapters/vext.cjs"
+    },
+    "./loop": {
+      "types": "./dist/loop/index.d.ts",
+      "import": "./dist/loop/index.js",
+      "require": "./dist/loop/index.cjs"
+    },
+    "./patterns": {
+      "types": "./dist/patterns/index.d.ts",
+      "import": "./dist/patterns/index.js",
+      "require": "./dist/patterns/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "examples"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "docs": "typedoc",
+    "example:basic": "tsx examples/basic-agent.ts",
+    "example:council": "tsx examples/council-deliberation.ts",
+    "example:verifier": "tsx examples/verifier-kernel.ts",
+    "example:cyber": "tsx examples/cyber-recon-bot.ts",
+    "example:meeting": "tsx examples/meeting-prep-bot.ts",
+    "example:support": "tsx examples/support-triage-bot.ts",
+    "example:patterns": "tsx examples/reasoning-patterns.ts",
+    "example:loops": "tsx examples/loop-primitives.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "peerDependencies": {
+    "openai": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "openai": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^4.1.6",
+    "tsup": "^8.5.1",
+    "tsx": "^4.0.0",
+    "typedoc": "^0.28.19",
+    "typescript": "^5.3.0",
+    "vitest": "^4.1.6"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
